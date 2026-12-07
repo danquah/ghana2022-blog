@@ -1,0 +1,18 @@
+{{- $destination := .Destination -}}
+{{- if and (strings.HasPrefix $destination "/") (not (strings.HasPrefix $destination "//")) -}}
+  {{- $destination = relURL (strings.TrimPrefix "/" $destination) -}}
+{{- end -}}
+{{- /* Text links to an already imported photo must publish a processed copy,
+       not an unprocessed original (page bundles disable publishResources). */ -}}
+{{- with .Page.Resources.Get .Destination -}}
+  {{- if reflect.IsImageResourceProcessable . -}}
+    {{- $image := . -}}
+    {{- if ne .MediaType.SubType "gif" -}}
+      {{- $image = ($image.Filter images.AutoOrient).Fit "1800x1800 webp q85" -}}
+    {{- else -}}
+      {{- $image = $image.Process "gif" -}}
+    {{- end -}}
+    {{- $destination = $image.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

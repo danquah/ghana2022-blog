@@ -1,0 +1,17 @@
+/.tools/
+/public/
+/import/
+/resources/
+/.hugo_build.lock
+.DS_Store
+.env
+/node_modules/
+__pycache__/
+*.pyc
+
+# Raw exports may include drafts, profiles, comments and unrelated blogs.
+/Takeout/
+/takeout/
+/private/
+/backups/
+/takeout-*.zip

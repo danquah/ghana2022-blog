@@ -1,0 +1,49 @@
+{{- $is404 := eq .Kind "404" -}}
+{{- $description := .Description | strings.TrimSpace -}}
+{{- if and (not $description) (not .IsHome) (not $is404) -}}
+  {{- $description = .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- end -}}
+{{- $description = $description | default site.Params.description | truncate 160 -}}
+<meta name="description" content="{{ $description }}">
+{{- if not $is404 }}
+  {{- $isPost := and .IsPage (eq .Section "posts") -}}
+  {{- $title := .Title | default site.Title -}}
+  {{- $source := false -}}
+  {{- $alt := "" -}}
+  {{- if $isPost -}}
+    {{- with .Params.thumbnail -}}
+      {{- $source = $.Resources.Get . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $source -}}
+    {{- $header := partial "header-image.html" . -}}
+    {{- $source = $header.source -}}
+    {{- $alt = $header.alt -}}
+  {{- end -}}
+  {{- with $source -}}
+    {{- $source = .Filter images.AutoOrient -}}
+    {{- /* Cap the crop at the source size. */ -}}
+    {{- $width := int (math.Max 1 (math.Min 1200 $source.Width (div (mul $source.Height 1200) 630))) -}}
+    {{- $height := int (math.Max 1 (div (mul $width 630) 1200)) -}}
+    {{- $image := $source.Fill (printf "%dx%d jpg q82 Center" $width $height) -}}
+    {{- $url := $image.Permalink }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+<meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+<meta property="og:url" content="{{ $.Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:image" content="{{ $url }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="{{ $image.Width }}">
+<meta property="og:image:height" content="{{ $image.Height }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $url }}">
+    {{- with $alt }}
+<meta property="og:image:alt" content="{{ . }}">
+<meta name="twitter:image:alt" content="{{ . }}">
+    {{- end }}
+  {{- end }}
+{{- end -}}

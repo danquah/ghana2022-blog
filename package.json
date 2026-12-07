@@ -1,0 +1,31 @@
+{
+  "name": "ghana2022-blog",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "import:doc": "node scripts/import-doc.ts",
+    "prepare:post": "node scripts/prepare-post.ts",
+    "test:prepare-post": "node --test scripts/prepare-post.test.ts",
+    "test:import": "node --test scripts/import-doc.test.ts",
+    "test:photos": "node --test scripts/resize-photos.test.ts",
+    "test:social": "node --test scripts/social-metadata.test.ts",
+    "check:performance": "node scripts/check-performance.ts",
+    "test:performance": "node --test scripts/check-performance.test.ts",
+    "import:blogger": "node scripts/import-blogger.mjs",
+    "reconcile:takeout": "node scripts/reconcile-takeout.mjs",
+    "test:takeout": "node --test scripts/reconcile-takeout.test.mjs",
+    "verify:archive": "node scripts/verify-archive.mjs",
+    "check:links": "node scripts/check-archive-links.mjs",
+    "test:links": "node --test scripts/check-archive-links.test.mjs"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "linkedom": "0.18.15",
+    "mdast-util-from-markdown": "2.1.0",
+    "smol-toml": "1.9.1",
+    "turndown": "7.2.5"
+  }
+}

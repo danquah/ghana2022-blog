@@ -1,0 +1,9 @@
+{{ $url := urls.Parse (.Get "src") }}
+{{ if and (eq $url.Scheme "https") (eq $url.Host "www.google.com") (eq $url.Path "/maps/embed") }}
+  <figure class="archive-map">
+    <iframe src="{{ $url }}" title="Kort over området" loading="lazy" allowfullscreen></iframe>
+    <figcaption><a href="{{ $url }}">Åbn kortet</a></figcaption>
+  </figure>
+{{ else }}
+  {{ errorf "%s: expected a Google Maps embed URL" .Position }}
+{{ end }}

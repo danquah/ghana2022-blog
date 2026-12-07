@@ -1,0 +1,26 @@
+{{ $header := partial "header-image.html" . }}
+<header class="intro-header{{ if .IsHome }} intro-header-home{{ end }}">
+  {{ with $header.source }}
+    {{ $source := .Filter images.AutoOrient }}
+    {{ $image := $source.Fit "1800x1800 webp q85" }}
+    <img class="masthead-image" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $header.alt }}" fetchpriority="high"
+      srcset="{{ range slice 480 768 840 1200 }}{{ if lt . $image.Width }}{{ ($source.Resize (printf "%dx webp q75" .)).RelPermalink }} {{ . }}w, {{ end }}{{ end }}{{ $image.RelPermalink }} {{ $image.Width }}w" sizes="100vw">
+  {{ end }}
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+        <div class="{{ if and .IsPage (eq .Section "posts") }}post-heading{{ else }}site-heading{{ end }}">
+          <h1>{{ if eq .Kind "404" }}Siden findes ikke{{ else }}{{ .Title }}{{ end }}</h1>
+          {{ if .IsHome }}
+            <span class="subheading">{{ site.Params.slogan }}</span>
+          {{ else }}
+            {{ with .Description }}<span class="subheading">{{ . }}</span>{{ end }}
+          {{ end }}
+          {{ if and .IsPage (eq .Section "posts") }}
+            <span class="meta">{{ partial "date.html" . }}</span>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if eq .Kind "404" }}Siden findes ikke · {{ else if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  {{ if eq hugo.Environment "preview" }}<meta name="robots" content="noindex, nofollow">{{ end }}
+  {{ partial "social-metadata.html" . }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with site.Home.OutputFormats.Get "RSS" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+  {{ end }}
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+  {{ $styles := slice }}
+  {{ range slice "css/layout.css" "css/theme-variables.css" "css/hugo-theme-cleanwhite.css" "css/site.css" }}
+    {{ $styles = $styles | append (resources.Get .) }}
+  {{ end }}
+  {{ with $styles | resources.Concat "css/site-bundle.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ with resources.Get "js/navigation.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{ end }}
+  {{ if and .IsPage (strings.Contains .Content "data-pswp-width=") }}
+    {{ $vendor := "vendor/photoswipe-5.4.4/" }}
+    {{ $styles := slice (resources.Get (print $vendor "photoswipe.css")) (resources.Get "css/photo-lightbox.css") }}
+    {{ with $styles | resources.Concat "css/photo-lightbox-bundle.css" | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end }}
+    {{ $core := resources.Get (print $vendor "photoswipe.esm.min.js") | fingerprint }}
+    {{ $options := dict "format" "esm" "minify" true "params" (dict "core" $core.RelPermalink) }}
+    {{ with resources.Get "js/photo-lightbox.js" | js.Build $options | fingerprint }}
+      <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+    {{ end }}
+  {{ end }}
+</head>
+<body>
+  <a class="skip-link" href="#indhold">Gå til indhold</a>
+  {{ partial "nav.html" . }}
+  {{ partial "masthead.html" . }}
+  <main id="indhold" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

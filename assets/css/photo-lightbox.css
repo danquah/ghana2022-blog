@@ -1,0 +1,18 @@
+.post-image > a[data-pswp-width] { display: block; }
+[data-photo-gallery] a[data-pswp-width] img { cursor: zoom-in; }
+
+.pswp__photo-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: env(safe-area-inset-bottom, 0);
+  width: fit-content;
+  max-width: min(100% - 2rem, 42rem);
+  margin-inline: auto;
+  padding: 6px 12px;
+  background: rgb(0 0 0 / .8);
+  color: #fff;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.pswp__photo-caption:empty { display: none; }

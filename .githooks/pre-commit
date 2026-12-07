@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+scripts="$(dirname "$0")/../scripts"
+node "$scripts/resize-photos.ts"
+exec node "$scripts/check-performance.ts" --staged

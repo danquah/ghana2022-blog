@@ -1,0 +1,9 @@
+{{ if gt .TotalPages 1 }}
+  <nav aria-label="Flere indlæg">
+    <ul class="pager">
+      {{ with .Prev }}<li class="previous"><a href="{{ .URL }}">← Nyere indlæg</a></li>{{ end }}
+      {{ with .Next }}<li class="next"><a href="{{ .URL }}">Ældre indlæg →</a></li>{{ end }}
+    </ul>
+    <p class="post-meta">Side {{ .PageNumber }} af {{ .TotalPages }}</p>
+  </nav>
+{{ end }}

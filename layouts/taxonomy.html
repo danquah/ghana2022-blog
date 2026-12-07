@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <section class="container">
+    <div class="row">
+      <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 post-container">
+        <ul class="archive-labels">
+          {{ range .Pages.ByTitle }}<li><a href="{{ .RelPermalink }}" class="post-label">{{ .LinkTitle }}</a></li>{{ end }}
+        </ul>
+      </div>
+    </div>
+  </section>
+{{ end }}

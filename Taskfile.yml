@@ -1,0 +1,10 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task: run
+
+  run:
+    cmds:
+      - .tools/hugo server --bind 127.0.0.1 --port 1314 --environment preview

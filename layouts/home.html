@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1 col-md-12 post-container home-content">
+        {{ with .Content }}<div class="prose home-intro">{{ . }}</div>{{ end }}
+        {{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+        {{ partial "post-list.html" (dict "paginator" (.Paginate $posts) "tiles" true) }}
+      </div>
+    </div>
+  </div>
+{{ end }}

@@ -1,0 +1,306 @@
+{
+  "checkedAt": "2026-12-07T11:52:38.532Z",
+  "scope": "External article and navigation hyperlinks only; excludes iframe availability and visual/content verification. Never rewrites source links.",
+  "results": [
+    {
+      "url": "http://ghana2010.danquah.dk/",
+      "pages": [
+        "/2022/09/turen-gar-til-akropong.html"
+      ],
+      "status": null,
+      "result": "needs-review",
+      "error": "TypeError"
+    },
+    {
+      "url": "http://ghana2010.danquah.dk/2010/05/ida-pa-marked.html",
+      "pages": [
+        "/2022/09/turen-gar-til-akropong.html"
+      ],
+      "status": null,
+      "result": "needs-review",
+      "error": "TypeError"
+    },
+    {
+      "url": "http://ghana2010.danquah.dk/2010/05/tjvask.html",
+      "pages": [
+        "/2022/09/turen-gar-til-akropong.html"
+      ],
+      "status": null,
+      "result": "needs-review",
+      "error": "TypeError"
+    },
+    {
+      "url": "http://ghana2010.danquah.dk/search/label/TV-K%C3%B8kken",
+      "pages": [
+        "/2022/09/turen-gar-til-akropong.html"
+      ],
+      "status": null,
+      "result": "needs-review",
+      "error": "TypeError"
+    },
+    {
+      "url": "https://da.wikipedia.org/wiki/%C3%86gte_mimose",
+      "pages": [
+        "/p/ugens-dyr.html"
+      ],
+      "status": 200,
+      "finalURL": "https://da.wikipedia.org/wiki/%C3%86gte_mimose",
+      "result": "reachable"
+    },
+    {
+      "url": "https://da.wikipedia.org/wiki/Skolopendre",
+      "pages": [
+        "/p/ugens-dyr.html"
+      ],
+      "status": 200,
+      "finalURL": "https://da.wikipedia.org/wiki/Skolopendre",
+      "result": "reachable"
+    },
+    {
+      "url": "https://da.wikipedia.org/wiki/Tusindben",
+      "pages": [
+        "/p/ugens-dyr.html"
+      ],
+      "status": 200,
+      "finalURL": "https://da.wikipedia.org/wiki/Tusindben",
+      "result": "reachable"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/African_pied_hornbill",
+      "pages": [
+        "/p/ugens-dyr.html"
+      ],
+      "status": 200,
+      "finalURL": "https://en.wikipedia.org/wiki/African_pied_hornbill",
+      "result": "reachable"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Centipede",
+      "pages": [
+        "/p/ugens-dyr.html"
+      ],
+      "status": 200,
+      "finalURL": "https://en.wikipedia.org/wiki/Centipede",
+      "result": "reachable"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Harmattan",
+      "pages": [
+        "/2022/12/harmattanen-er-i-gang-sndagsstatus-d25.html"
+      ],
+      "status": 200,
+      "finalURL": "https://en.wikipedia.org/wiki/Harmattan",
+      "result": "reachable"
+    },
+    {
+      "url": "https://fashiondumpsite.com/",
+      "pages": [
+        "/2023/01/ud-med-stvet-ind-med-varmen-sndag-d-29.html"
+      ],
+      "status": 200,
+      "finalURL": "https://fashiondumpsite.com/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://hoegstedt.danquah.dk/index/category/650-ghana_2022",
+      "pages": [
+        "/2022/09/hvordan-er-ghana-sa.html",
+        "/2022/09/sa-er-det-i-morgen.html",
+        "/2022/09/sa-meget-at-lre-sa-meget-nyt.html",
+        "/2022/09/sndagsstatus-25-september.html",
+        "/2022/09/turen-gar-til-akropong.html",
+        "/2022/09/vores-afrikanske-farm.html",
+        "/2022/10/butikken-der-har-alt.html",
+        "/2022/10/farmen-udvider-sndagsstatus-sndag-d-30.html",
+        "/2022/10/have-status-13-oktober.html",
+        "/2022/10/hva-kostered-1.html",
+        "/2022/10/hvem-har-ansvaret-for-plastiksuppen.html",
+        "/2022/10/man-far-altsa-meget-for-100kr.html",
+        "/2022/10/man-skal-rejse-ud-for-at-fle-sig-hjemme.html",
+        "/2022/10/sndags-status-nsten-til-tiden.html",
+        "/2022/10/sndagsstatus-9-oktober.html",
+        "/2022/11/her-bor-vi-ny-video-ude-nu.html",
+        "/2022/11/hnse-romance-pa-den-afrikanske-farm.html",
+        "/2022/11/hot-skolestrejken-er-slut-fdselsdag-med.html",
+        "/2022/11/hvad-er-spejdermorgenmad-i-ghana-sndag.html",
+        "/2022/11/hverdagen-i-akropong.html",
+        "/2022/11/hvordan-sorterer-man-en-ananas-noget-om.html",
+        "/2022/11/kmpebille-og-slange-i-dyst-om-at-blive.html",
+        "/2022/11/spejderweekend-style.html",
+        "/2022/12/farmor-ind-i-ghana-ghana-ud-af-qatar.html",
+        "/2022/12/harmattanen-er-i-gang-sndagsstatus-d25.html",
+        "/2022/12/pigerne-fortller-om.html",
+        "/2022/12/spejdermarch-i-stegende-hede.html",
+        "/2022/12/termitter-og-trke-sndag-d-18-december.html",
+        "/2023/01/5-mennesker-ud-3-kyllinger-ind.html",
+        "/2023/01/begravelse-i-ghana-part-1.html",
+        "/2023/01/besg-pa-elmina-slavefort-fortalt-af-elin.html",
+        "/2023/01/en-uge-i-tropeparadis-sndagsstatus-8.html",
+        "/2023/01/gallafest-pa-spejderweekend.html",
+        "/2023/01/sndagsstatus-d1-januar-en-fest-og-et.html",
+        "/2023/01/tilbage-til-hverdagen-med-hrmyrer-og.html",
+        "/2023/01/ud-med-stvet-ind-med-varmen-sndag-d-29.html",
+        "/2023/02/begravelse-part-2-med-video.html",
+        "/2023/02/elin-og-nora-laver-frugtsalat.html",
+        "/2023/02/en-lille-strandtur-og-en-lille.html",
+        "/2023/02/ny-gst-pa-farmen-sndag-d-12-februrar.html",
+        "/2023/02/sndag-d-5-februar.html",
+        "/2023/02/vi-har-set-en-klappe-slange-sndag-d-26.html",
+        "/2023/03/3-danske-spejdere-lrer-ghanesere-at.html",
+        "/2023/03/de-sidste-4-dage-i-ghana-torsdag-d-23.html",
+        "/2023/03/der-bages-og-bygges-og-lbes-og-hygges.html",
+        "/2023/03/familiehuset-turretur-en-video-om-vores.html",
+        "/2023/03/godmorgen-akropong-video-fra-vores.html",
+        "/2023/03/jul-i-ghana.html",
+        "/2023/03/pigerne-fortller-mere-om-ghana.html",
+        "/2023/03/sidst-sndag-i-ghana-sndag-d19-marts.html",
+        "/2023/03/video-fra-en-dag-pa-salem-presby-school.html",
+        "/2023/04/brnerettigheder-med-pigespejdere-pa.html",
+        "/2023/04/her-er-koldt-men-hyggeligt-sndag-d-2.html",
+        "/p/huset.html",
+        "/p/om-os.html",
+        "/p/ugens-dyr.html"
+      ],
+      "status": 200,
+      "finalURL": "https://hoegstedt.danquah.dk/index/category/650-ghana_2022",
+      "result": "reachable"
+    },
+    {
+      "url": "https://hoegstedt.danquah.dk/index/category/668-ghana_2023",
+      "pages": [
+        "/2022/09/hvordan-er-ghana-sa.html",
+        "/2022/09/sa-er-det-i-morgen.html",
+        "/2022/09/sa-meget-at-lre-sa-meget-nyt.html",
+        "/2022/09/sndagsstatus-25-september.html",
+        "/2022/09/turen-gar-til-akropong.html",
+        "/2022/09/vores-afrikanske-farm.html",
+        "/2022/10/butikken-der-har-alt.html",
+        "/2022/10/farmen-udvider-sndagsstatus-sndag-d-30.html",
+        "/2022/10/have-status-13-oktober.html",
+        "/2022/10/hva-kostered-1.html",
+        "/2022/10/hvem-har-ansvaret-for-plastiksuppen.html",
+        "/2022/10/man-far-altsa-meget-for-100kr.html",
+        "/2022/10/man-skal-rejse-ud-for-at-fle-sig-hjemme.html",
+        "/2022/10/sndags-status-nsten-til-tiden.html",
+        "/2022/10/sndagsstatus-9-oktober.html",
+        "/2022/11/her-bor-vi-ny-video-ude-nu.html",
+        "/2022/11/hnse-romance-pa-den-afrikanske-farm.html",
+        "/2022/11/hot-skolestrejken-er-slut-fdselsdag-med.html",
+        "/2022/11/hvad-er-spejdermorgenmad-i-ghana-sndag.html",
+        "/2022/11/hverdagen-i-akropong.html",
+        "/2022/11/hvordan-sorterer-man-en-ananas-noget-om.html",
+        "/2022/11/kmpebille-og-slange-i-dyst-om-at-blive.html",
+        "/2022/11/spejderweekend-style.html",
+        "/2022/12/farmor-ind-i-ghana-ghana-ud-af-qatar.html",
+        "/2022/12/harmattanen-er-i-gang-sndagsstatus-d25.html",
+        "/2022/12/pigerne-fortller-om.html",
+        "/2022/12/spejdermarch-i-stegende-hede.html",
+        "/2022/12/termitter-og-trke-sndag-d-18-december.html",
+        "/2023/01/5-mennesker-ud-3-kyllinger-ind.html",
+        "/2023/01/begravelse-i-ghana-part-1.html",
+        "/2023/01/besg-pa-elmina-slavefort-fortalt-af-elin.html",
+        "/2023/01/en-uge-i-tropeparadis-sndagsstatus-8.html",
+        "/2023/01/gallafest-pa-spejderweekend.html",
+        "/2023/01/sndagsstatus-d1-januar-en-fest-og-et.html",
+        "/2023/01/tilbage-til-hverdagen-med-hrmyrer-og.html",
+        "/2023/01/ud-med-stvet-ind-med-varmen-sndag-d-29.html",
+        "/2023/02/begravelse-part-2-med-video.html",
+        "/2023/02/elin-og-nora-laver-frugtsalat.html",
+        "/2023/02/en-lille-strandtur-og-en-lille.html",
+        "/2023/02/ny-gst-pa-farmen-sndag-d-12-februrar.html",
+        "/2023/02/sndag-d-5-februar.html",
+        "/2023/02/vi-har-set-en-klappe-slange-sndag-d-26.html",
+        "/2023/03/3-danske-spejdere-lrer-ghanesere-at.html",
+        "/2023/03/de-sidste-4-dage-i-ghana-torsdag-d-23.html",
+        "/2023/03/der-bages-og-bygges-og-lbes-og-hygges.html",
+        "/2023/03/familiehuset-turretur-en-video-om-vores.html",
+        "/2023/03/godmorgen-akropong-video-fra-vores.html",
+        "/2023/03/jul-i-ghana.html",
+        "/2023/03/pigerne-fortller-mere-om-ghana.html",
+        "/2023/03/sidst-sndag-i-ghana-sndag-d19-marts.html",
+        "/2023/03/video-fra-en-dag-pa-salem-presby-school.html",
+        "/2023/04/brnerettigheder-med-pigespejdere-pa.html",
+        "/2023/04/her-er-koldt-men-hyggeligt-sndag-d-2.html",
+        "/p/huset.html",
+        "/p/om-os.html",
+        "/p/ugens-dyr.html"
+      ],
+      "status": 200,
+      "finalURL": "https://hoegstedt.danquah.dk/index/category/668-ghana_2023",
+      "result": "reachable"
+    },
+    {
+      "url": "https://ko-sa.com/",
+      "pages": [
+        "/p/ugens-dyr.html"
+      ],
+      "status": 200,
+      "finalURL": "https://ko-sa.com/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://reload.dk/",
+      "pages": [
+        "/2022/09/turen-gar-til-akropong.html"
+      ],
+      "status": 200,
+      "finalURL": "https://reload.dk/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://shai-hills-resource-reserve.business.site/",
+      "pages": [
+        "/2023/02/vi-har-set-en-klappe-slange-sndag-d-26.html",
+        "/p/ugens-dyr.html"
+      ],
+      "status": 404,
+      "finalURL": "https://shai-hills-resource-reserve.business.site/",
+      "result": "missing"
+    },
+    {
+      "url": "https://www.google.com/maps/embed?maptype=satellite&pb=!1m18!1m12!1m3!1d3968.1062088940043!2d-0.07727168465548358!3d5.980110995668481!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xc8291b5218cf3961!2zNcKwNTgnNDguNCJOIDDCsDA0JzMwLjMiVw!5e0!3m2!1sen!2sgh!4v1664127434739!5m2!1sen!2sgh",
+      "pages": [
+        "/p/huset.html"
+      ],
+      "status": 200,
+      "finalURL": "https://www.google.com/maps/embed?maptype=satellite&pb=!1m18!1m12!1m3!1d3968.1062088940043!2d-0.07727168465548358!3d5.980110995668481!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xc8291b5218cf3961!2zNcKwNTgnNDguNCJOIDDCsDA0JzMwLjMiVw!5e0!3m2!1sen!2sgh!4v1664127434739!5m2!1sen!2sgh",
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.theduchezkitchen.com/how-to-make-ghana-wet-bofrot-puff-puff/",
+      "pages": [
+        "/2022/09/sndagsstatus-25-september.html"
+      ],
+      "status": 200,
+      "finalURL": "https://www.theduchezkitchen.com/how-to-make-ghana-wet-bofrot-puff-puff/",
+      "result": "reachable"
+    },
+    {
+      "url": "https://youtu.be/_iSxuhAIOO0?t=32",
+      "pages": [
+        "/2022/12/termitter-og-trke-sndag-d-18-december.html"
+      ],
+      "status": 200,
+      "finalURL": "https://www.youtube.com/watch?t=32&v=_iSxuhAIOO0&feature=youtu.be",
+      "result": "reachable"
+    },
+    {
+      "url": "https://youtu.be/bYJVAdP6Sy8",
+      "pages": [
+        "/2023/02/elin-og-nora-laver-frugtsalat.html"
+      ],
+      "status": 200,
+      "finalURL": "https://www.youtube.com/watch?v=bYJVAdP6Sy8&feature=youtu.be",
+      "result": "reachable"
+    },
+    {
+      "url": "https://youtu.be/kByipUlU0Pk",
+      "pages": [
+        "/2023/01/gallafest-pa-spejderweekend.html"
+      ],
+      "status": 200,
+      "finalURL": "https://www.youtube.com/watch?v=kByipUlU0Pk&feature=youtu.be",
+      "result": "reachable"
+    }
+  ]
+}

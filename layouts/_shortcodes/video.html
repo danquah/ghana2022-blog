@@ -1,0 +1,12 @@
+{{ $video := .Page.Resources.Get (.Get "src") }}
+{{ if not (and $video (eq $video.MediaType.MainType "video")) }}
+  {{ errorf "Video %q in %s must be a local video file in the post's page bundle" (.Get "src") .Page.File.Path }}
+{{ else }}
+  <figure class="video">
+    <video controls preload="metadata" playsinline{{ with .Get "title" }} aria-label="{{ . }}"{{ end }}>
+      <source src="{{ $video.RelPermalink }}" type="{{ $video.MediaType.Type }}">
+      <a href="{{ $video.RelPermalink }}">Hent videoen</a>
+    </video>
+    {{ with .Get "title" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+{{ end }}

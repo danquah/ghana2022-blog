@@ -1,0 +1,101 @@
+baseURL = 'https://ghana2022.danquah.dk/'
+title = 'Ghana 2022'
+locale = 'da-DK'
+defaultContentLanguage = 'da'
+timeZone = 'Europe/Copenhagen'
+theme = 'cleanwhite'
+enableRobotsTXT = true
+
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+
+[[module.mounts]]
+  source = 'themes/cleanwhite/static/css/theme-variables.css'
+  target = 'assets/css/theme-variables.css'
+
+[[module.mounts]]
+  source = 'themes/cleanwhite/static/css/hugo-theme-cleanwhite.css'
+  target = 'assets/css/hugo-theme-cleanwhite.css'
+
+[pagination]
+  pagerSize = 12
+
+[cascade.build]
+  publishResources = false
+
+[taxonomies]
+  label = 'labels'
+
+[params]
+  description = 'Familien Høgstedt Danquahs rejseblog fra et halvt år i Ghana i 2022 og 2023.'
+  author = 'Familien Høgstedt Danquah'
+  header_image = 'images/header.jpeg'
+  headerAlt = 'Klipklapper i Ghanas farver på en sandstrand.'
+  albumURL = ''
+  slogan = 'Et halvt år i Ghana · 2022–2023'
+  algolia_search = false
+  page_view_counter = false
+  reward = false
+  featured_tags = false
+  friends = false
+  bookmarks = false
+  about_me = false
+  last_posts = false
+  showtoc = false
+  artalk_enable = false
+  dark_mode_toggle = false
+  auto_theme = false
+  upstreamAttribution = false
+
+[services.googleAnalytics]
+  id = ''
+
+[services.disqus]
+  shortname = ''
+
+[[menus.main]]
+  name = 'Blog'
+  pageRef = '/'
+  weight = 10
+
+[[menus.main]]
+  name = 'Ugens Dyr'
+  pageRef = '/ugens-dyr'
+  weight = 20
+
+[[menus.main]]
+  name = 'Huset'
+  pageRef = '/huset'
+  weight = 30
+
+[[menus.main]]
+  name = 'Billeder 22'
+  url = 'https://hoegstedt.danquah.dk/index/category/650-ghana_2022'
+  weight = 40
+
+[[menus.main]]
+  name = 'Billeder 23'
+  url = 'https://hoegstedt.danquah.dk/index/category/668-ghana_2023'
+  weight = 50
+
+[[menus.main]]
+  name = 'Om os'
+  pageRef = '/om-os'
+  weight = 60
+
+[outputs]
+  home = ['HTML']
+  section = ['HTML']
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[markup.goldmark.renderHooks.link]
+  useEmbedded = 'never'
+
+[markup.goldmark.renderer]
+  unsafe = false

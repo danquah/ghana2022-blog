@@ -1,0 +1,33 @@
+{{- $image := .Page.Resources.Get .Destination -}}
+{{- if not $image -}}
+  {{- errorf "Image %q in %s must be a file in the post's page bundle" .Destination .Page.File.Path -}}
+{{- else if not (reflect.IsImageResourceProcessable $image) -}}
+  {{- errorf "Image %q in %s cannot be processed by Hugo; use JPEG, PNG, WebP, or GIF" .Destination .Page.File.Path -}}
+{{- else -}}
+  {{- $size := .Attributes.size | default "standard" -}}
+  {{- $fraction := 0.75 -}}
+  {{- if eq $size "small" -}}
+    {{- $fraction = 0.49 -}}
+  {{- else if eq $size "large" -}}
+    {{- $fraction = 0.90 -}}
+  {{- else if ne $size "standard" -}}
+    {{- errorf "Unknown image size %q in %s; use small, standard, or large" $size .Page.File.Path -}}
+  {{- end -}}
+  {{- if not .IsBlock }}{{ $fraction = 1.0 }}{{ end -}}
+  {{- /* Auto uses the actual layout for lazy images in browsers that support it. */ -}}
+  {{- $sizes := printf "auto, (min-width: 1200px) %.2fpx, (min-width: 992px) %.2fpx, (min-width: 768px) %.2fpx, calc(%.2fvw - %.2fpx)" (mul 706.5 $fraction) (mul 744.84 $fraction) (mul 697.5 $fraction) (mul 100.0 $fraction) (mul 30.0 $fraction) -}}
+  {{- $display := $image -}}
+  {{- $resize := ne $image.MediaType.SubType "gif" -}}
+  {{- if $resize -}}
+    {{- $image = $image.Filter images.AutoOrient -}}
+    {{- $display = $image.Fit "1800x1800 webp q85" -}}
+  {{- else -}}
+    {{- $display = $image.Process "gif" -}}
+  {{- end -}}
+  {{- if .IsBlock }}<figure class="post-image image-{{ $size }}">{{ end -}}
+  <a href="{{ $display.RelPermalink }}" data-pswp-width="{{ $display.Width }}" data-pswp-height="{{ $display.Height }}"{{ if not .PlainText }} aria-label="Åbn billede"{{ end }}>
+    <img src="{{ $display.RelPermalink }}" alt="{{ .PlainText }}" width="{{ $display.Width }}" height="{{ $display.Height }}" loading="lazy" decoding="async" fetchpriority="low"
+      {{- if $resize }} srcset="{{ range slice 480 960 }}{{ if lt . $display.Width }}{{ ($image.Resize (printf "%dx webp q75" .)).RelPermalink }} {{ . }}w, {{ end }}{{ end }}{{ $display.RelPermalink }} {{ $display.Width }}w" sizes="{{ $sizes }}"{{ end }}>
+  </a>
+  {{- if .IsBlock }}{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end -}}
+{{- end -}}

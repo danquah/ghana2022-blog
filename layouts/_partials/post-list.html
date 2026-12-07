@@ -1,0 +1,46 @@
+{{ if .tiles }}<div class="post-tiles">{{ end }}
+{{ range .paginator.Pages }}
+  {{ $thumbnail := false }}
+  {{ $small := false }}
+  {{ if $.tiles }}
+    {{ $post := . }}
+    {{ with .Params.thumbnail }}
+      {{ $image := $post.Resources.Get . }}
+      {{ if not $image }}
+        {{ errorf "Thumbnail %q in %s must be a file in the post's page bundle" . $post.File.Path }}
+      {{ else if not (reflect.IsImageResourceProcessable $image) }}
+        {{ errorf "Thumbnail %q in %s cannot be processed by Hugo; use JPEG, PNG, WebP, or GIF" . $post.File.Path }}
+      {{ else }}
+        {{ $image = $image.Filter images.AutoOrient }}
+        {{/* Crop before transfer. Do not enlarge a small source photo. */}}
+        {{ $width := int (math.Min 800 $image.Width (div (mul $image.Height 8) 5)) }}
+        {{ $height := int (math.Max 1 (div (mul $width 5) 8)) }}
+        {{ $thumbnail = $image.Fill (printf "%dx%d webp q75 Center" $width $height) }}
+        {{ $small = $thumbnail }}
+        {{ if gt $thumbnail.Width 480 }}
+          {{ $small = $image.Fill "480x300 webp q75 Center" }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  <article class="post-preview">
+    <a href="{{ .RelPermalink }}">
+      {{ with $thumbnail }}
+        <span class="post-thumbnail-frame">
+          <img class="post-thumbnail" src="{{ $small.RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async"
+            {{- if ne $small.Width .Width }} srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ .RelPermalink }} {{ .Width }}w"
+              sizes="auto, (min-width: 1700px) 427px, (min-width: 1200px) 294px, (min-width: 992px) 292px, (min-width: 768px) 344px, calc(100vw - 30px)"{{ end }}>
+        </span>
+      {{ end }}
+      {{ if $.tiles }}
+        <div class="post-preview-meta">{{ if eq .Section "posts" }}{{ partial "date.html" . }}{{ end }}</div>
+      {{ end }}
+      <h2 class="post-title">{{ .Title }}</h2>
+      <div class="post-content-preview">{{ .Description | default (.Summary | plainify | truncate 250) }}</div>
+    </a>
+    {{ if not $.tiles }}<p class="post-meta post-preview-meta">{{ if eq .Section "posts" }}{{ partial "date.html" . }}{{ end }}</p>{{ end }}
+  </article>
+  {{ if not $.tiles }}<hr>{{ end }}
+{{ end }}
+{{ if .tiles }}</div>{{ end }}
+{{ partial "pagination.html" .paginator }}

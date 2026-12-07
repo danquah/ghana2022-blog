@@ -1,0 +1,2 @@
+{{ $months := slice "januar" "februar" "marts" "april" "maj" "juni" "juli" "august" "september" "oktober" "november" "december" }}
+<time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Day }}. {{ index $months (sub (int .Date.Month) 1) }} {{ .Date.Year }}</time>

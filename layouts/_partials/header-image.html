@@ -1,0 +1,14 @@
+{{- $path := site.Params.header_image -}}
+{{- $alt := site.Params.headerAlt -}}
+{{- $source := false -}}
+{{- with .Params.image -}}
+  {{- $path = . -}}
+  {{- $alt = $.Params.headerAlt | default "" -}}
+  {{- $source = or ($.Resources.Get .) (resources.Get .) -}}
+{{- else -}}
+  {{- $source = resources.Get $path -}}
+{{- end -}}
+{{- if not $source -}}
+  {{- errorf "Header image %q was not found for %s" $path .RelPermalink -}}
+{{- end -}}
+{{- return (dict "source" $source "alt" $alt) -}}
