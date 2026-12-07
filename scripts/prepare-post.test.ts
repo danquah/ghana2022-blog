@@ -47,6 +47,29 @@ test('keeps a manual thumbnail and does not fetch video examples in code', async
   assert.equal(fetch.mock.callCount(), 0);
 });
 
+test('supports YAML posts with raw YouTube iframes without rewriting article content', async t => {
+  const text = '---\r\ntitle: "Ghana 2010"\r\ncomments:\r\n  - html: "Preserved comment"\r\n---\r\n<iframe src="https://www.youtube-nocookie.com/embed/kp_oDnLjWhY"></iframe>\r\n' + video;
+  const { folder, post } = await bundle(t, text);
+  t.mock.method(globalThis, 'fetch', async () => new Response(jpeg));
+  await preparePost(folder);
+  assert.equal(await readFile(post, 'utf8'), text.replace('---\r\n', '---\r\nthumbnail: "youtube-kp_oDnLjWhY.jpg"\r\n'));
+  await preparePost(folder); // Already prepared: no duplicate field or download.
+});
+
+test('keeps YAML manual thumbnails and ignores iframe examples and non-YouTube hosts', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', () => { throw new Error('Unexpected fetch'); });
+  for (const text of [
+    '---\nthumbnail: "manual.jpg"\n---\n<iframe src="https://www.youtube.com/embed/kp_oDnLjWhY"></iframe>',
+    '---\ntitle: "Example"\n---\n```html\n<iframe src="https://www.youtube.com/embed/kp_oDnLjWhY"></iframe>\n```\n<iframe src="https://example.org/embed/kp_oDnLjWhY"></iframe>',
+  ]) {
+    const { folder, post } = await bundle(t, text);
+    await preparePost(folder);
+    assert.equal(await readFile(post, 'utf8'), text);
+    assert.deepEqual(await readdir(folder), ['index.md']);
+  }
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
 test('a missing video thumbnail leaves the post unchanged', async t => {
   const text = `+++\ntitle = 'Example'\n+++\n${video}\n`;
   const { folder, post } = await bundle(t, text);

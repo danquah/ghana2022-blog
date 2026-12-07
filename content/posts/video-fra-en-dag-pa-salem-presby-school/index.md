@@ -1,4 +1,5 @@
 +++
+thumbnail = 'youtube-4JkcKgak1Zw.jpg'
 title = "Video fra en dag på Salem Presby School"
 date = "2023-03-22T13:19:00.000+00:00"
 url = "/2023/03/video-fra-en-dag-pa-salem-presby-school.html"

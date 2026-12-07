@@ -15,24 +15,39 @@ function firstVideo(body: string) {
   }
   collect(fromMarkdown(body));
 
+  const candidates: { index: number; id: string | undefined }[] = [];
   for (const match of body.matchAll(/\{\{([<%])\s*youtube\s+([\s\S]*?)([>%])\}\}/g)) {
     if (match[3] !== (match[1] === '<' ? '>' : '%')) continue;
     if (code.some(([start, end]) => start <= match.index && match.index < end)) continue;
 
     const args = match[2].match(/(?:[^\s"`]|"(?:\\.|[^"\\])*"|`[^`]*`)+/g) ?? [];
     const id = (args.find(arg => arg.startsWith('id='))?.slice(3) ?? args[0])?.replace(/^["`]|["`]$/g, '');
-    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) throw new Error('Invalid YouTube video ID in the first youtube shortcode.');
-    return id;
+    candidates.push({ index: match.index, id });
   }
+  for (const match of body.matchAll(/<iframe\b[^>]*>/gi)) {
+    if (code.some(([start, end]) => start <= match.index && match.index < end)) continue;
+    const source = match[0].match(/\bsrc\s*=\s*(["'])(.*?)\1/i)?.[2];
+    if (!source) continue;
+    try {
+      const url = new URL(source);
+      if (!['https:', 'http:'].includes(url.protocol) || !['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com'].includes(url.hostname)) continue;
+      const id = url.pathname.match(/^\/embed\/([A-Za-z0-9_-]{11})$/)?.[1];
+      if (id) candidates.push({ index: match.index, id });
+    } catch { /* Not a recognized YouTube embed. */ }
+  }
+  const first = candidates.sort((a, b) => a.index - b.index)[0];
+  if (!first) return;
+  if (!first.id || !/^[A-Za-z0-9_-]{11}$/.test(first.id)) throw new Error('Invalid YouTube video ID in the first youtube shortcode.');
+  return first.id;
 }
 
 async function download(id: string) {
   const base = `https://i.ytimg.com/vi/${id}`;
-  const options = { headers: { Accept: 'image/jpeg' }, signal: AbortSignal.timeout(10_000) };
-  let response = await fetch(`${base}/maxresdefault.jpg`, options);
+  const options = () => ({ headers: { Accept: 'image/jpeg' }, signal: AbortSignal.timeout(10_000) });
+  let response = await fetch(`${base}/maxresdefault.jpg`, options());
   if (response.status === 404) {
     await response.body?.cancel();
-    response = await fetch(`${base}/hqdefault.jpg`, options);
+    response = await fetch(`${base}/hqdefault.jpg`, options());
   }
   if (!response.ok) {
     await response.body?.cancel();
@@ -49,12 +64,17 @@ async function download(id: string) {
 export async function preparePost(folder: string) {
   const post = join(folder, 'index.md');
   const text = await readFile(post, 'utf8');
-  const front = /^(\+\+\+(\r?\n))([\s\S]*?)^\+\+\+(?:\r?\n|$)/m.exec(text);
-  if (!front || front.index !== 0) throw new Error(`Expected TOML front matter in ${post}.`);
-  const fields = parse(front[3]);
-  const params = Object.entries(fields).find(([key]) => key.toLowerCase() === 'params')?.[1];
-  for (const table of [fields, params]) {
-    if (table && typeof table === 'object' && Object.keys(table).some(key => key.toLowerCase() === 'thumbnail')) return;
+  const front = /^((\+\+\+|---)(\r?\n))([\s\S]*?)^\2(?:\r?\n|$)/m.exec(text);
+  if (!front || front.index !== 0) throw new Error(`Expected TOML or YAML front matter in ${post}.`);
+  if (front[2] === '+++') {
+    const fields = parse(front[4]);
+    const params = Object.entries(fields).find(([key]) => key.toLowerCase() === 'params')?.[1];
+    for (const table of [fields, params]) {
+      if (table && typeof table === 'object' && Object.keys(table).some(key => key.toLowerCase() === 'thumbnail')) return;
+    }
+  } else if (/^\s*(?:thumbnail|"thumbnail"|'thumbnail')\s*:/im.test(front[4])) {
+    // Only detect the field; leave the rest of the YAML completely unchanged.
+    return;
   }
 
   const id = firstVideo(text.slice(front[0].length));
@@ -65,7 +85,8 @@ export async function preparePost(folder: string) {
   await writeFile(image, await download(id), { flag: 'wx' });
   try {
     const start = front[1].length;
-    await writeFile(post, `${front[1]}thumbnail = '${name}'${front[2]}${text.slice(start)}`);
+    const field = front[2] === '+++' ? `thumbnail = '${name}'` : `thumbnail: ${JSON.stringify(name)}`;
+    await writeFile(post, `${front[1]}${field}${front[3]}${text.slice(start)}`);
   } catch (error) {
     await rm(image);
     throw error;

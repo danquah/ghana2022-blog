@@ -1,4 +1,5 @@
 +++
+thumbnail = 'youtube-eZS9cZxCh0M.jpg'
 title = "Hvordan er Ghana så?"
 date = "2022-09-23T09:05:00.004+00:00"
 url = "/2022/09/hvordan-er-ghana-sa.html"

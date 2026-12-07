@@ -1,4 +1,5 @@
 +++
+thumbnail = 'youtube-U-GZ6h3nCEc.jpg'
 title = "Pigerne fortæller mere om Ghana"
 date = "2023-03-21T21:50:00.003+00:00"
 url = "/2023/03/pigerne-fortller-mere-om-ghana.html"

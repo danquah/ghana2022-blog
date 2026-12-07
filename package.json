@@ -8,6 +8,7 @@
   "scripts": {
     "import:doc": "node scripts/import-doc.ts",
     "prepare:post": "node scripts/prepare-post.ts",
+    "prepare:video-thumbnails": "node scripts/prepare-video-thumbnails.mjs",
     "test:prepare-post": "node --test scripts/prepare-post.test.ts",
     "test:import": "node --test scripts/import-doc.test.ts",
     "test:photos": "node --test scripts/resize-photos.test.ts",

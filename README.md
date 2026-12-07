@@ -58,6 +58,15 @@ import/ghana2022`. The importer requires a fresh destination and leaves the
 reviewed Markdown in `content/` alone. Pass one or more original URL paths after
 the destination to import a sample.
 
+## Video thumbnails
+
+`npm run prepare:video-thumbnails` fills missing thumbnails on published video
+posts using the first YouTube embed. Images are stored locally in each post's
+bundle, with a high-quality fallback when the maximum-resolution thumbnail is
+unavailable. Existing thumbnail fields are left untouched. Run this again after
+re-importing source content if needed. Thumbnails are committed; builds do not
+need to contact YouTube to fetch them.
+
 ## Checks and publishing
 
 The GitHub Actions **Check archive** workflow installs checksum-pinned Hugo,

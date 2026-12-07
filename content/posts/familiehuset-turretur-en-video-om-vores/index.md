@@ -1,4 +1,5 @@
 +++
+thumbnail = 'youtube-0WKC_FhC3sw.jpg'
 title = "Familiehuset tur/retur - en video om vores daglige gåtur"
 date = "2023-03-22T13:20:00.001+00:00"
 url = "/2023/03/familiehuset-turretur-en-video-om-vores.html"

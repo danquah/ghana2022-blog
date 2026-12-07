@@ -1,4 +1,5 @@
 +++
+thumbnail = 'youtube-_iSxuhAIOO0.jpg'
 title = "Pigerne fortæller om 🇬🇭"
 date = "2022-12-14T23:09:00.001+00:00"
 url = "/2022/12/pigerne-fortller-om.html"
