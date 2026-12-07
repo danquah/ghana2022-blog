@@ -1,11 +1,7 @@
 # Ghana 2022 preview
 
-Published preview: https://danquah.github.io/ghana2022-blog/
+Live site: https://danquah.github.io/ghana2022-blog/
 
-This branch contains only the generated static preview site. It does not contain raw Blogger/Takeout exports, unpublished drafts, or the Ghana 2026 repository history.
+Generated from source revision `7debb4a0d444af3448a9ecbf3c65a29d21e687a0` on this repository's `main` branch, with Hugo 0.170.1 and the preview environment. This branch contains generated public files only. It is marked noindex, not access-controlled.
 
-Source: reviewed `archive/ghana2022` commit `8b6454e960c35fc9f01b14005cf5361747eed90b` in the archive workspace. Built with Hugo 0.170.1 using the preview environment and base URL `https://danquah.github.io/ghana2022-blog/`.
-
-The preview is public, although marked noindex. YouTube videos, Google Maps and family photo album links remain external dependencies. No custom domain is configured.
-
-Source migration to this repository can be done separately; do not edit generated HTML as the canonical source.
+Includes local YouTube thumbnails for seven video posts that previously had no thumbnail. Existing photo thumbnails are unchanged. Edit the Hugo source on `main`, not generated HTML here. No raw exports, drafts or private author metadata are included.
