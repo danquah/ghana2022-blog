@@ -1,0 +1,1 @@
+# ghana2022-blog
